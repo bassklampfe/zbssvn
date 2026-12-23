@@ -78,6 +78,7 @@ On the right hand is a list of "status" icons. By these you can toggle, of which
 - [ ] add user documentation
 - [ ] allow to checkout or import a project
 - [ ] check a  git functionality
+- [ ] verify conflicts, when both subversion and git is active
 - [ ] repository browser
 - [ ] standalone (use as svn gui without ZBS)
 - [x] blame command
