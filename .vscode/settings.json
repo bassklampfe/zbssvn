@@ -7,5 +7,33 @@
 		"NewID",
 		"Error",
 		"LoadFile"
-	]
+	],
+	{
+		"outline.showFiles": false,
+		"outline.showModules": false,
+		"outline.showNamespaces": false,
+		"outline.showPackages": false,
+		"outline.showClasses": false,
+		"outline.showMethods": true,
+		"outline.showProperties": false,
+		"outline.showFields": false,
+		"outline.showConstructors": false,
+		"outline.showEnums": false,
+		"outline.showInterfaces": false,
+		"outline.showFunctions": true,
+		"outline.showVariables": false,
+		"outline.showConstants": false,
+		"outline.showStrings": false,
+		"outline.showNumbers": false,
+		"outline.showBooleans": false,
+		"outline.showArrays": false,
+		"outline.showObjects": false,
+		"outline.showKeys": false,
+		"outline.showNull": false,
+		"outline.showEnumMembers": false,
+		"outline.showStructs": false,
+		"outline.showEvents": false,
+		"outline.showOperators": false,
+		"outline.showTypeParameters": false
+	}
 }
