@@ -845,6 +845,7 @@ function SVN_PLUGIN:CreateSvnPanel(parent)
 		local panel = wx.wxPanel(dialog,wx.wxID_ANY)
 		local mainSizer = wx.wxBoxSizer(wx.wxVERTICAL)
 		local flexGridSizer=wx.wxFlexGridSizer(0,2,0,0)
+		local dialogText={}
 
 
 		local function AddInfo(name,value)
@@ -852,6 +853,7 @@ function SVN_PLUGIN:CreateSvnPanel(parent)
 			local textCtrl=wx.wxStaticText(panel,wx.wxID_ANY,value)
 			flexGridSizer:Add( staticText,0,wx.wxALIGN_CENTER_VERTICAL+wx.wxALL,1)
 			flexGridSizer:Add( textCtrl,0,wx.wxGROW+wx.wxALIGN_LEFT+wx.wxALL,1)
+			dialogText[#dialogText+1]=name..": "..tostring(value)
 		end
 
 
@@ -907,6 +909,21 @@ function SVN_PLUGIN:CreateSvnPanel(parent)
 
 		panel:SetSizer( mainSizer )
 		mainSizer:SetSizeHints(dialog )
+
+		dialog:Connect(wx.wxEVT_CHAR_HOOK,function(event)
+			local key=event:GetKeyCode()
+			if event:ControlDown() and (key==string.byte("C") or key==string.byte("c")) then
+				local text=table.concat(dialogText,"\n")
+				if ide and ide.CopyToClipboard then
+					ide:CopyToClipboard(text)
+				elseif wx.wxClipboard:Get():Open() then
+					wx.wxClipboard:Get():SetData(wx.wxTextDataObject(text))
+					wx.wxClipboard:Get():Close()
+				end
+			else
+				event:Skip()
+			end
+		end)
 		dialog:ShowModal()
 	end
 
